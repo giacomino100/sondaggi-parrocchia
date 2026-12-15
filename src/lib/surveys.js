@@ -108,6 +108,16 @@ export async function deleteResponse(surveyId, responseId) {
   return deleteDoc(doc(db, 'surveys', surveyId, 'responses', responseId))
 }
 
+// Link pubblico del modulo. Le gite usano /gita/<id>, servito da gita.html
+// che ha titolo e anteprima propri per WhatsApp e social.
+export function publicPath(survey) {
+  return survey.surveyType === 'gita' ? `/gita/${survey.id}` : `/s/${survey.id}`
+}
+
+export function publicUrl(survey) {
+  return `${window.location.origin}${publicPath(survey)}`
+}
+
 export function makeQuestionId() {
   return Math.random().toString(36).slice(2, 10)
 }

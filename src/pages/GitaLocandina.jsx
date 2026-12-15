@@ -1,6 +1,6 @@
 import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import { getSurvey } from '../lib/surveys'
+import { getSurvey, publicUrl } from '../lib/surveys'
 import GitaPoster from '../components/GitaPoster'
 
 export default function GitaLocandina() {
@@ -23,7 +23,7 @@ export default function GitaLocandina() {
           🖨 Stampa / Salva PDF
         </button>
       </div>
-      <GitaPoster survey={survey} url={`${window.location.origin}/s/${surveyId}`} />
+      <GitaPoster survey={survey} url={publicUrl(survey)} />
     </div>
   )
 }

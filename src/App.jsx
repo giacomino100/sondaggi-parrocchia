@@ -17,6 +17,7 @@ export default function App() {
       <Route path="/" element={<Navigate to="/dashboard" replace />} />
       <Route path="/login" element={<Login />} />
       <Route path="/s/:surveyId" element={<PublicSurvey />} />
+      <Route path="/gita/:surveyId" element={<PublicSurvey />} />
       <Route
         path="/dashboard"
         element={<ProtectedRoute><Dashboard /></ProtectedRoute>}

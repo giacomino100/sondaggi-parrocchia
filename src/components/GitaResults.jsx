@@ -1,6 +1,6 @@
 import { useState } from 'react'
 import { Link } from 'react-router-dom'
-import { deleteResponse, updateResponse } from '../lib/surveys'
+import { deleteResponse, publicPath, publicUrl, updateResponse } from '../lib/surveys'
 import { FASCE, calcolaTotale, contaFascia, euro, persone, prezziOf } from '../lib/gita'
 import { FasceCounter, TotaleBox } from './PublicGita'
 
@@ -131,7 +131,7 @@ export default function GitaResults({ survey, surveyId, responses }) {
 
   async function copiaLink() {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/s/${surveyId}`)
+      await navigator.clipboard.writeText(publicUrl({ ...survey, id: surveyId }))
       setCopiato(true)
       setTimeout(() => setCopiato(false), 2000)
     } catch { /* clipboard non disponibile */ }
@@ -231,7 +231,7 @@ export default function GitaResults({ survey, surveyId, responses }) {
             )}
 
             <div className="actions" style={{ marginTop: 8 }}>
-              <Link className="btn btn--primary btn--sm" to={`/s/${surveyId}`}>Aggiungi prenotazione</Link>
+              <Link className="btn btn--primary btn--sm" to={publicPath({ ...survey, id: surveyId })}>Aggiungi prenotazione</Link>
               <button className="btn btn--link" type="button" onClick={copiaLink}>
                 {copiato ? 'Link copiato ✓' : 'Copia invito'}
               </button>

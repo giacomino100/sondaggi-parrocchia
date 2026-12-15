@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { useAuth } from '../contexts/AuthContext'
-import { deleteSurvey, setSurveyStatus, watchSurveys } from '../lib/surveys'
+import { deleteSurvey, publicUrl, setSurveyStatus, watchSurveys } from '../lib/surveys'
 import QrModal from '../components/QrModal'
 import SectionNav from '../components/SectionNav'
 
@@ -19,11 +19,11 @@ export default function Dashboard() {
     }
   }
 
-  async function copyLink(surveyId) {
+  async function copyLink(survey) {
     try {
-      await navigator.clipboard.writeText(`${window.location.origin}/s/${surveyId}`)
-      setCopiedId(surveyId)
-      setTimeout(() => setCopiedId((id) => (id === surveyId ? null : id)), 2000)
+      await navigator.clipboard.writeText(publicUrl(survey))
+      setCopiedId(survey.id)
+      setTimeout(() => setCopiedId((id) => (id === survey.id ? null : id)), 2000)
     } catch { /* clipboard non disponibile */ }
   }
 
@@ -104,7 +104,7 @@ export default function Dashboard() {
                       Modifica
                     </Link>
                   )}
-                  <button className="btn btn--ghost btn--sm" onClick={() => copyLink(survey.id)}>
+                  <button className="btn btn--ghost btn--sm" onClick={() => copyLink(survey)}>
                     {copiedId === survey.id ? 'Link copiato ✓' : 'Copia link'}
                   </button>
                   <button className="btn btn--soft btn--sm" onClick={() => setQrSurvey(survey)}>
@@ -123,7 +123,7 @@ export default function Dashboard() {
       {qrSurvey && (
         <QrModal
           title={qrSurvey.title}
-          url={`${window.location.origin}/s/${qrSurvey.id}`}
+          url={publicUrl(qrSurvey)}
           onClose={() => setQrSurvey(null)}
         />
       )}
