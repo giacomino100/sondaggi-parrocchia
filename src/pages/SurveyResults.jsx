@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
 import { getSurvey, watchResponses } from '../lib/surveys'
 import RsvpResults from '../components/RsvpResults'
+import GitaResults from '../components/GitaResults'
 
 function tallySingleOrMultiple(question, responses) {
   const counts = Object.fromEntries(question.options.map((o) => [o, 0]))
@@ -81,6 +82,10 @@ export default function SurveyResults() {
 
   if (survey.surveyType === 'rsvp') {
     return <RsvpResults survey={survey} surveyId={surveyId} responses={responses} />
+  }
+
+  if (survey.surveyType === 'gita') {
+    return <GitaResults survey={survey} surveyId={surveyId} responses={responses} />
   }
 
   const numChoice = (survey.questions ?? []).filter((q) => q.type !== 'text').length

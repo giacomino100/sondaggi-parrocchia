@@ -9,6 +9,7 @@ import PublicSurvey from './pages/PublicSurvey'
 import Registrations from './pages/Registrations'
 import RegistrationEntries from './pages/RegistrationEntries'
 import PublicRegistration from './pages/PublicRegistration'
+import GitaLocandina from './pages/GitaLocandina'
 
 export default function App() {
   return (
@@ -35,6 +36,10 @@ export default function App() {
       <Route
         path="/sondaggi/:surveyId/risultati"
         element={<ProtectedRoute><SurveyResults /></ProtectedRoute>}
+      />
+      <Route
+        path="/sondaggi/:surveyId/locandina"
+        element={<ProtectedRoute><GitaLocandina /></ProtectedRoute>}
       />
       <Route path="/i/:registrationId" element={<PublicRegistration />} />
       <Route

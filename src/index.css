@@ -1244,3 +1244,495 @@ a {
 .iscr-dati a {
   text-decoration: none;
 }
+
+.row--3 {
+  grid-template-columns: repeat(3, 1fr);
+}
+
+@media (max-width: 520px) {
+  .row--3 {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ===== Modulo gita ===== */
+.gita-dettagli {
+  border-bottom: 1px solid var(--bordo);
+  padding: 14px 26px;
+  font-size: 0.92rem;
+}
+
+.gita-dettagli summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.gita-programma {
+  list-style: none;
+  margin: 14px 0 0;
+  padding: 0;
+  display: grid;
+  gap: 6px;
+}
+
+.gita-programma li {
+  display: grid;
+  grid-template-columns: 52px 1fr;
+  gap: 8px;
+}
+
+.gita-programma__ora {
+  font-weight: 700;
+  color: var(--accent-scuro);
+}
+
+.gita-quote {
+  margin: 14px 0 0;
+  padding-left: 18px;
+  display: grid;
+  gap: 4px;
+}
+
+.gita-info {
+  margin: 10px 0 0;
+  color: var(--testo-soft);
+  white-space: pre-line;
+}
+
+.gita-fasce {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.gita-fascia {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 10px 12px;
+  background: var(--campo);
+  border: 1px solid var(--bordo);
+  border-radius: 14px;
+}
+
+.gita-fascia__label {
+  display: flex;
+  flex-direction: column;
+  gap: 1px;
+  cursor: pointer;
+}
+
+.gita-fascia__nome {
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.gita-fascia__det {
+  font-size: 0.8rem;
+  color: var(--testo-soft);
+}
+
+.stepper {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.stepper__btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1.5px solid var(--bordo);
+  background: var(--bianco);
+  color: var(--accent);
+  font-size: 1.25rem;
+  font-weight: 700;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.stepper__btn:hover:not([disabled]) {
+  border-color: var(--accent);
+  background: var(--accent-soft);
+}
+
+.stepper__btn[disabled] {
+  opacity: 0.4;
+  cursor: default;
+}
+
+.stepper__num {
+  width: 46px;
+  text-align: center;
+  font-size: 1.1rem;
+  font-weight: 800;
+  border: none;
+  background: transparent;
+  color: var(--testo);
+  -moz-appearance: textfield;
+}
+
+.stepper__num::-webkit-outer-spin-button,
+.stepper__num::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.gita-totale {
+  border-radius: 16px;
+  padding: 16px 18px;
+  background: linear-gradient(135deg, var(--accent), #7c74f5);
+  color: #fff;
+  box-shadow: 0 16px 34px -20px rgba(79, 70, 229, 0.9);
+}
+
+.gita-totale__head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gita-totale__label {
+  font-size: 0.78rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  opacity: 0.9;
+}
+
+.gita-totale__num {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+}
+
+.gita-totale__righe {
+  list-style: none;
+  margin: 10px 0 0;
+  padding: 10px 0 0;
+  border-top: 1px solid rgba(255, 255, 255, 0.25);
+  display: grid;
+  gap: 3px;
+  font-size: 0.86rem;
+}
+
+.gita-totale__righe li {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gita-totale__vuoto {
+  margin: 8px 0 0;
+  font-size: 0.86rem;
+  opacity: 0.85;
+}
+
+.gita-minimo {
+  display: grid;
+  gap: 8px;
+  font-size: 0.88rem;
+  font-weight: 600;
+}
+
+.gita-minimo__testo {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.gita-euro {
+  font-weight: 800;
+  color: var(--accent-scuro);
+  white-space: nowrap;
+  font-size: 0.92rem;
+}
+
+/* ===== Locandina gita (unità cqw = % della larghezza: identica a schermo e su A4) ===== */
+.poster-page {
+  padding: 16px 12px 40px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+}
+
+.poster-toolbar {
+  width: min(210mm, 100%);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.poster-toolbar__hint {
+  flex: 1;
+  font-size: 0.84rem;
+  color: var(--testo-soft);
+  min-width: 180px;
+}
+
+.poster {
+  --oro: #f6d27a;
+  --notte: #141b44;
+  container-type: inline-size;
+  position: relative;
+  overflow: hidden;
+  width: min(210mm, 100%);
+  aspect-ratio: 210 / 297;
+  border-radius: 6px;
+  box-shadow: var(--ombra);
+  color: #f7efe0;
+  background:
+    radial-gradient(90% 55% at 78% 6%, #34479b 0%, rgba(52, 71, 155, 0) 70%),
+    linear-gradient(180deg, #1c2563 0%, #131a4a 55%, #0c1134 100%);
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.poster__stelle {
+  position: absolute;
+  inset: 0 0 auto 0;
+  width: 100%;
+  height: 90%;
+}
+
+.poster__cometa {
+  position: absolute;
+  top: 3cqw;
+  right: 2cqw;
+  width: 44cqw;
+}
+
+.poster__colline {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 100%;
+  height: 16cqw;
+}
+
+.poster__contenuto {
+  position: relative;
+  z-index: 1;
+  height: 100%;
+  padding: 7cqw 7cqw 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.poster__parrocchia {
+  margin: 0;
+  font-size: 1.85cqw;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+
+.poster__eyebrow {
+  align-self: flex-start;
+  margin-top: 3.4cqw;
+  padding: 0.8cqw 2.4cqw;
+  border: 0.25cqw solid rgba(246, 210, 122, 0.6);
+  border-radius: 99px;
+  font-size: 1.85cqw;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--oro);
+}
+
+.poster__titolo {
+  margin: 2.5cqw 0 0;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 10.5cqw;
+  font-weight: 800;
+  line-height: 0.98;
+  letter-spacing: -0.01em;
+  color: #fff8ea;
+  text-shadow: 0 0.6cqw 3cqw rgba(0, 0, 0, 0.35);
+}
+
+.poster__titolo-sub {
+  display: block;
+  margin-top: 1cqw;
+  font-size: 6.6cqw;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--oro);
+}
+
+.poster__data {
+  align-self: flex-start;
+  margin: 3cqw 0 0;
+  padding: 1.3cqw 3.2cqw;
+  border-radius: 1.6cqw;
+  background: var(--oro);
+  color: var(--notte);
+  font-size: 2.9cqw;
+  font-weight: 800;
+  box-shadow: 0 1.2cqw 3cqw -1cqw rgba(0, 0, 0, 0.5);
+}
+
+.poster__griglia {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 3cqw;
+  margin-top: 3.8cqw;
+}
+
+.poster__box {
+  padding: 3cqw 3.2cqw;
+  border-radius: 2.6cqw;
+  background: rgba(255, 255, 255, 0.07);
+  border: 0.2cqw solid rgba(246, 210, 122, 0.3);
+}
+
+.poster__h2 {
+  margin: 0 0 1.8cqw;
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 3.5cqw;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--oro);
+}
+
+.poster__programma {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: grid;
+  gap: 1.3cqw;
+  font-size: 2.1cqw;
+  line-height: 1.3;
+}
+
+.poster__programma li {
+  display: grid;
+  grid-template-columns: 8cqw 1fr;
+  gap: 1.2cqw;
+}
+
+.poster__ora {
+  font-weight: 800;
+  color: #fff;
+}
+
+.poster__quote {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.poster__quote li {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2cqw;
+  padding: 1.3cqw 0;
+  border-bottom: 0.15cqw dashed rgba(246, 210, 122, 0.35);
+}
+
+.poster__quote li:first-child {
+  padding-top: 0;
+}
+
+.poster__quota-nome {
+  display: block;
+  font-size: 2.5cqw;
+  font-weight: 700;
+}
+
+.poster__quota-det {
+  display: block;
+  font-size: 1.8cqw;
+  opacity: 0.75;
+}
+
+.poster__quota-prezzo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 4.8cqw;
+  font-weight: 800;
+  color: var(--oro);
+  white-space: nowrap;
+}
+
+.poster__incluso {
+  margin: 1.6cqw 0 0;
+  font-size: 1.65cqw;
+  line-height: 1.35;
+  opacity: 0.8;
+}
+
+.poster__prenota {
+  margin-top: 3.4cqw;
+  display: flex;
+  align-items: center;
+  gap: 3.5cqw;
+  padding: 2.4cqw;
+  border-radius: 3cqw;
+  background: #fff8ea;
+  color: var(--notte);
+  box-shadow: 0 2cqw 5cqw -2cqw rgba(0, 0, 0, 0.6);
+}
+
+.poster__qr {
+  flex: 0 0 19cqw;
+  width: 19cqw;
+  height: 19cqw;
+}
+
+.poster__prenota-testo {
+  display: flex;
+  flex-direction: column;
+  gap: 1.1cqw;
+  font-size: 2.15cqw;
+  line-height: 1.35;
+}
+
+.poster__prenota-big {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 5.2cqw;
+  font-weight: 800;
+  line-height: 1;
+  color: #1b2456;
+}
+
+.poster__minimo {
+  font-size: 1.95cqw;
+  font-weight: 700;
+  color: #a0410d;
+}
+
+@media print {
+  @page {
+    size: A4;
+    margin: 0;
+  }
+
+  html,
+  body {
+    background: #fff !important;
+  }
+
+  .poster-toolbar {
+    display: none;
+  }
+
+  .poster-page {
+    padding: 0;
+  }
+
+  .poster {
+    width: 210mm;
+    height: 297mm;
+    border-radius: 0;
+    box-shadow: none;
+  }
+}

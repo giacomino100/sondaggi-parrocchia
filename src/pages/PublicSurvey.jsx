@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react'
 import { useParams } from 'react-router-dom'
 import { submitResponse, watchSurvey } from '../lib/surveys'
 import PublicRsvp from '../components/PublicRsvp'
+import PublicGita from '../components/PublicGita'
 
 function votedKey(surveyId) {
   return `sondaggio-votato-${surveyId}`
@@ -61,6 +62,10 @@ export default function PublicSurvey() {
 
   if (survey?.surveyType === 'rsvp') {
     return <PublicRsvp survey={survey} surveyId={surveyId} />
+  }
+
+  if (survey?.surveyType === 'gita') {
+    return <PublicGita survey={survey} surveyId={surveyId} />
   }
 
   if (survey === null) {

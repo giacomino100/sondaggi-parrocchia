@@ -55,6 +55,18 @@ export async function createRsvpSurvey({ title, description, uid }) {
   })
 }
 
+export async function createGitaSurvey({ title, description, gita, uid }) {
+  return addDoc(surveysRef, {
+    title,
+    description,
+    gita,
+    surveyType: 'gita',
+    status: 'open',
+    createdBy: uid,
+    createdAt: serverTimestamp(),
+  })
+}
+
 export async function updateSurvey(surveyId, data) {
   return updateDoc(doc(db, 'surveys', surveyId), data)
 }

@@ -53,6 +53,7 @@ export default function Dashboard() {
           {surveys.map((survey) => {
             const isOpen = survey.status === 'open'
             const isRsvp = survey.surveyType === 'rsvp'
+            const isGita = survey.surveyType === 'gita'
             return (
               <li key={survey.id} className="survey-card">
                 <div className="survey-card__head">
@@ -60,6 +61,11 @@ export default function Dashboard() {
                   {isRsvp && (
                     <span className="badge" style={{ background: 'var(--accent-soft)', color: 'var(--accent-scuro)' }}>
                       Presenze
+                    </span>
+                  )}
+                  {isGita && (
+                    <span className="badge" style={{ background: '#fdf3d7', color: '#8a5a00' }}>
+                      Gita
                     </span>
                   )}
                   <span className={`badge badge--${isOpen ? 'open' : 'closed'}`}>
@@ -86,9 +92,14 @@ export default function Dashboard() {
 
                 <div className="card-actions">
                   <Link className="btn btn--soft btn--sm" to={`/sondaggi/${survey.id}/risultati`}>
-                    {isRsvp ? '👥 Presenze' : 'Risultati'}
+                    {isRsvp ? '👥 Presenze' : isGita ? '🚌 Prenotazioni' : 'Risultati'}
                   </Link>
-                  {!isRsvp && (
+                  {isGita && (
+                    <Link className="btn btn--soft btn--sm" to={`/sondaggi/${survey.id}/locandina`}>
+                      🖼 Locandina
+                    </Link>
+                  )}
+                  {!isRsvp && !isGita && (
                     <Link className="btn btn--ghost btn--sm" to={`/sondaggi/${survey.id}/modifica`}>
                       Modifica
                     </Link>
